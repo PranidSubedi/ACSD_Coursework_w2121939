@@ -12,3 +12,7 @@ const testUser2 : User = {
     role : "user"
 };
 
+export function getUsers () {
+    return [testUser1,testUser2];
+}
+
