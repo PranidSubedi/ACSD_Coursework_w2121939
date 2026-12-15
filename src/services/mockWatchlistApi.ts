@@ -9,6 +9,7 @@ export function readWatchlist(key: string) {
         }
         catch (error){
                 console.log(error);
+                return [];
         }
 
 }
@@ -16,7 +17,7 @@ export function readWatchlist(key: string) {
 export async function writeWatchlist(key: string, updatedWatchlist: Movie[] | undefined) {
         try {
                 const data = JSON.stringify(updatedWatchlist);
-                window.localStorage.setItem(key, data) //utf-8 is object encoding function
+                window.localStorage.setItem(key, data) 
         } catch (error) {
                 console.log(error);
         }
