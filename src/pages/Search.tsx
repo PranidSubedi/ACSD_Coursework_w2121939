@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getAllMovies, searchMovie } from "../services/mockMoviesApi";
 import type { Movie } from "../types/movie";
-import MovieCard from "../components/MovieCard";
+import SearchPageMovieCard from "../components/SearchPageMovieCard";
 
 export function Search() {
     const [input, setInput] = useState("");
@@ -24,12 +24,12 @@ export function Search() {
         addMovie();
     }
         , [input]);
-    
-    function handleChange(e :  React.ChangeEvent<HTMLInputElement>){
+
+    function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
         setInput(e.target.value);
     }
-    return <> 
-    <input type="text" value = {input} onChange={handleChange}/>
-    {searchedMovies? searchedMovies.map((movie) => <MovieCard movie = {movie} />) : <>Empty </>}
+    return <>
+        <input type="text" value={input} onChange={handleChange} />
+        {searchedMovies ? searchedMovies.map((movie) => <SearchPageMovieCard movie={movie} />) : <>Empty</>}
     </>;
 }
