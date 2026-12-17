@@ -8,7 +8,7 @@ import type { Movie } from "../types/movie";
 export function useWatchlist() {
 
     const queryClient = useQueryClient();
-    const { data: watchlist } = useQuery({
+    const { data: watchlist , isLoading} = useQuery({
         queryKey: ["watchlist"],
         queryFn: () => readWatchlist("watchlist")
     });
@@ -26,6 +26,6 @@ export function useWatchlist() {
     }
 
 
-    return [watchlist, setWatchlist] as const;
+    return [watchlist, setWatchlist, isLoading] as const;
 
 }

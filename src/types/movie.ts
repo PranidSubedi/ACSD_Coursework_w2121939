@@ -4,4 +4,5 @@ export type Movie = {
     releaseDate : string;
     synopsis : string;
     posterUrl : string;
+    genre : string;
 };
