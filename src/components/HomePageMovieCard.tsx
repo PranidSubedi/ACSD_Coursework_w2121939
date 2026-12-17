@@ -25,6 +25,16 @@ export default function HomePageMovieCard ( {movie} : MovieCardProps ) {
             setPriorityWatchlist([movie]);
         }
     }
+    function removeFromPriorityWatchList(movie : Movie) {
+        if (priorityWatchlist) {
+        const alteredPriorityWatchlist = priorityWatchlist.filter((prioritizedMovie : Movie) => 
+                                        (!(
+                                            (prioritizedMovie.id) === (movie.id)
+                                        ))
+                                    ); //made a list nnot including that value. filter only makes the list of those whose id doesn't match
+        setPriorityWatchlist(alteredPriorityWatchlist);
+        }
+    }
 
     return <> 
     <img src = {movie.posterUrl} className = "photo"/>
@@ -32,7 +42,7 @@ export default function HomePageMovieCard ( {movie} : MovieCardProps ) {
     <p>Release Date: {movie.releaseDate}</p>
     <p>{movie.synopsis}</p>
     {idsOfMoviesInPriorityWatchlist.includes(movie.id) ?
-            <div>Already Prioritized</div>
+            <button onClick={() => removeFromPriorityWatchList(movie)}>Remove Priority</button>
             : <button onClick={() => addToPriorityWatchlist(movie)}>Prioritize</button>}
 
     </>;

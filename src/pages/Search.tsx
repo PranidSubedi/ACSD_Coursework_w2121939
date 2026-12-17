@@ -29,6 +29,7 @@ export function Search() {
         setInput(e.target.value);
     }
     return <>
+        <div>Search</div>
         <input type="text" value={input} onChange={handleChange} />
         {searchedMovies ? searchedMovies.map((movie) => <SearchPageMovieCard movie={movie} />) : <>Empty</>}
     </>;
