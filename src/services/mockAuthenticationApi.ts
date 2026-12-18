@@ -1,11 +1,10 @@
-import { error } from "console";
 import type { User } from "../types/user";
 
 const testUser1 : User = {
     id : 1,
     email : "user1@testUser.com",
     password : "user1",
-    name : "user1",
+    name : "Robert",
     role : "User"
 };
 
@@ -13,7 +12,7 @@ const testUser2 : User = {
     id : 2,
     email : "user2@testUser.com",
     password : "user2",
-    name : "user2",
+    name : "Fritzwilliam",
     role : "User"
 };
 const testUser3 : User = {
@@ -29,7 +28,7 @@ export function getUser (email : string) {
     const user = testUsers.filter((user)=>(user.email === email));
     const authToken = generateAuthToken();
     if (user.length === 0){
-        throw error;
+        throw Error;
     }
     else {
         return {authToken, user: user[0]};

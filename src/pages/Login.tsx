@@ -48,6 +48,6 @@ async function submit (e: React.SubmitEvent<HTMLFormElement>){
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <button type="submit" ></button>
+        <button type="submit" >Submit</button>
   </form>;
 }

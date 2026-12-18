@@ -1,11 +1,24 @@
-import { Link } from "react-router-dom";
-export function NavBar () {
+import {Link, useNavigate} from "react-router-dom";
+import {useAuth} from "./AuthProvider";
+import "../styles/Navbar.css";
+export function NavBar() {
+    const {currentUser, handleLogout} = useAuth();
+    const user = currentUser
+        ?.name;
+    const navigate = useNavigate();
 
-    return <>
-    <div className="navbar">
-    <Link to="/search">Search</Link>
+    function logout() {
+        handleLogout();
+        navigate("/");
+    }
+    return <> < div className = "navbar" > <Link to="/search">Search</Link>
     <Link to="/home">Home</Link>
     <Link to="/prioritized">Prioritized</Link>
+    <div className="userName">
+        <p>Hello {user}</p>
+
+        <button onClick={logout}>Log Out</button>
     </div>
-    </>;
+</div>
+</>;
 }

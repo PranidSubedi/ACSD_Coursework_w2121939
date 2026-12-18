@@ -1,21 +1,24 @@
-import { createContext, useContext, type PropsWithChildren, useState } from "react";
+import { createContext, useContext, type PropsWithChildren, useState, useEffect } from "react";
 import type { User } from "../types/user";
-import { login } from "../services/mockAuthenticationApi";
+import { getUser, login } from "../services/mockAuthenticationApi";
 
-type AuthContext = {
+type AuthContext = {    
     authToken?: string | null; // Accounting for resolve (string), null (reject) , undefined (pending)
     currentUser?: User | null;
-    handleLogin: (email: string, password: string) => Promise<boolean>;
+    handleLogin: (email: string, password: string) => Promise<boolean | undefined>;
     handleLogout: () => void;
 }
 type AuthProviderProps = PropsWithChildren; //Just the props object with children of the tag
 const AuthContext = createContext<AuthContext | undefined>(undefined);
 
 export function AuthProvider({ children }: AuthProviderProps) {
-
     const [authToken, setAuthToken] = useState<string | null>();
     const [currentUser, setCurrentUser] = useState<User | null>();
 
+    useEffect(()=>{
+        setAuthToken(null);
+        setCurrentUser(null);          
+        },[]); //Allows to show permission denied if write url without logging in instead of loading
     async function handleLogin(email: string, password: string) {
         try {
             const response = await login(email, password);
@@ -37,14 +40,16 @@ export function AuthProvider({ children }: AuthProviderProps) {
             setCurrentUser(null);
         }
     }
-    function handleLogout () {
+    function handleLogout() {
         setAuthToken(null);
         setCurrentUser(null);
     }
-    return <AuthContext.Provider value={{authToken, 
-                                        currentUser, 
-                                        handleLogin, 
-                                        handleLogout}}>{children}</AuthContext.Provider>
+    return <AuthContext.Provider value={{
+        authToken,
+        currentUser,
+        handleLogin,
+        handleLogout
+    }}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {
