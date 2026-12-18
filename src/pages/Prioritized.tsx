@@ -23,6 +23,6 @@ export function Prioritized () {
     return <> 
     <div>Prioritized</div>
     <GenreFilters onGenreChange={handleGenreChange}/>
-    {priorityMovies? priorityMovies.map((movie : Movie) => (<PrioritizedPageMovieCard movie={movie}/>)): <div>Prioritize Something</div>}
+    {priorityMovies? priorityMovies.map((movie : Movie) => (<div key = {movie.id}><PrioritizedPageMovieCard movie={movie}/></div>)): <div>Prioritize Something</div>}
     </>;
 }

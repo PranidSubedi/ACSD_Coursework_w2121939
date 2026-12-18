@@ -3,6 +3,7 @@ import { Home } from "./pages/Home";
 import { Prioritized } from "./pages/Prioritized";
 import { Search } from "./pages/Search";
 import { PageLayout } from "./pages/PageLayout";
+import { Login } from "./pages/Login";
 
 
 export default function App () {
@@ -11,13 +12,16 @@ export default function App () {
             { element : <PageLayout/>,
             children : [
                         { path : "/",
-                        element : <Home/>,
+                        element : <Login/>,
                         },
                         { path : "/prioritized",
                         element : <Prioritized/>,
                         },
                         { path : "/search",
                         element : <Search/>,
+                        },
+                        { path : "/home",
+                        element : <Home/>,
                         }
                         ],
             

@@ -31,6 +31,6 @@ export function Search() {
     return <>
         <div>Search</div>
         <input type="text" value={input} onChange={handleChange} />
-        {searchedMovies ? searchedMovies.map((movie) => <SearchPageMovieCard movie={movie} />) : <>Empty</>}
+        {searchedMovies ? searchedMovies.map((movie) => <div key = {movie.id}><SearchPageMovieCard movie={movie} /></div>) : <>Empty</>}
     </>;
 }
