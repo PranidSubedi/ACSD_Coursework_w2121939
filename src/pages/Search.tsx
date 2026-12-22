@@ -21,9 +21,6 @@ export function Search() {
     }
         , []);
 
-
-
-
     useEffect(() => {
         async function addMovie() {
             const searchedMovie = await searchMovie(input) as Movie[];
