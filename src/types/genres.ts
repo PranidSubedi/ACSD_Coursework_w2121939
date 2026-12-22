@@ -5,4 +5,4 @@ export type Genre = "Comedy"
                     | "Thriller" 
                     | "Adventure" 
                     | "Action" 
-                    | "Horror";
+                    | "Horror"; //Only for inputs

@@ -19,7 +19,7 @@ const testUser3 : User = {
     id : 3,
     email : "admin@testUser.com",
     password : "admin",
-    name : "name",
+    name : "Admin",
     role : "Admin"
 };
 const testUsers = [testUser1, testUser2, testUser3];
@@ -35,8 +35,8 @@ export function getUser (email : string) {
     }
 }
 type LoginResponse =
-    | [false]
-    | [true, { authToken: string; user: User }];
+     [false]  | [true, { authToken: string; user: User }];
+     
 export function login (email : string, password : string) : LoginResponse {
     const user = testUsers.filter((user)=>((user.email === email) && (user.password === password)));
     const authToken = generateAuthToken();

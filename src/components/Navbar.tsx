@@ -12,13 +12,18 @@ export function NavBar() {
         navigate("/");
     }
     return <> < div className = "navbar" > <Link to="/search">Search</Link>
-    <Link to="/home">Home</Link>
-    <Link to="/prioritized">Prioritized</Link>
-    <div className="userName">
-        <p>Hello {user}</p>
+        <Link to="/home">Home</Link>
+        <Link to="/prioritized">Prioritized</Link>
+        {
+        (
+            currentUser
+                ?.role.includes("Admin")
+        ) && <Link to="/admin">Admin</Link>
+        } 
+    < div className = "userName" > <p>Hello {user}</p>
+    <button onClick={logout}>Log Out</button>
+</div>
 
-        <button onClick={logout}>Log Out</button>
-    </div>
 </div>
 </>;
 }

@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from "react";
-import { useAuth } from "./AuthProvider";
 import { Link } from "react-router-dom";
+import type { User } from "../types/user";
 
 
 type ProtectedRouteProps = PropsWithChildren & {
@@ -8,7 +8,8 @@ type ProtectedRouteProps = PropsWithChildren & {
 };
 
 export default function ProtectedRoute ({allowedRoles, children}: ProtectedRouteProps) {
-    const {currentUser} = useAuth();
+    const rawCurrentUser = window.localStorage.getItem("CurrentUser");
+    const currentUser: User = rawCurrentUser? JSON.parse(rawCurrentUser) : "";
     if  ((currentUser === undefined)) {
         return <p>Loading...</p>;
     }

@@ -5,6 +5,9 @@ import { Search } from "./pages/Search";
 import { PageLayout } from "./pages/PageLayout";
 import { Login } from "./pages/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Admin from "./pages/Admin";
+import AddMovie from "./pages/AddMovie";
+import DeleteMovie from "./pages/DeleteMovie";
 
 
 export default function App () {
@@ -14,7 +17,9 @@ export default function App () {
                         element : <Login/>,
                         errorElement : <h1>Error Occured!</h1>,
                         },
-            { element : <ProtectedRoute allowedRoles={["User", "Admin"]}><PageLayout/></ProtectedRoute>,
+            { element : <ProtectedRoute allowedRoles={["User", "Admin"]}>
+                            <PageLayout/>
+                        </ProtectedRoute>,
             children : [
                         
                         { path : "/prioritized",
@@ -25,7 +30,22 @@ export default function App () {
                         },
                         { path : "/home",
                         element : <Home/>,
-                        }
+                        },
+                        { path : "/admin",
+                        element :<ProtectedRoute allowedRoles={["Admin"]}>
+                                        <Admin/>
+                                </ProtectedRoute>,
+                        children : [
+                                    { path : "/admin/add",
+                                    element : <AddMovie/>,
+                                    },
+                                    { path : "/admin/delete",
+                                    element : <DeleteMovie/>,
+                                    },
+                                    { path : "/admin/update",
+                                    element : <Prioritized/>,
+                                    } 
+                                    ]}
                         ],
             errorElement : <h1>Error Occured!</h1>,
             }]);

@@ -1,5 +1,6 @@
 import type { Movie } from "../types/movie";
 import { usePriorityWatchlist } from "../hooks/usePriorityWatchlist";
+import BasicMovieCard from "./BasicMovieCard";
 
 interface MovieCardProps {
     movie: Movie;
@@ -18,10 +19,7 @@ export default function PrioritizedPageMovieCard({ movie }: MovieCardProps) {
         }
     }
     return <>
-        <img src={movie.posterUrl} className="photo" />
-        <p>Name: {movie.title}</p>
-        <p>Release Date: {movie.releaseDate}</p>
-        <p>{movie.synopsis}</p>
+        <BasicMovieCard movie = {movie} />
         <button onClick={() => removeFromPriorityWatchList(movie)}>Remove Priority</button>
     </>;
 }

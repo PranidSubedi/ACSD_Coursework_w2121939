@@ -12,7 +12,8 @@ export function useWatchlist() {
     const queryClient = useQueryClient();
     const { data: watchlist , isLoading} = useQuery({
         queryKey: [`${user}'sWatchlist`],
-        queryFn: () => readWatchlist(`${user}'sWatchlist`)
+        queryFn: () => readWatchlist(`${user}'sWatchlist`),
+        enabled: !!currentUser
     });
     const { mutate } = useMutation({
         mutationFn: (updatedWatchlist: Movie[]) => {

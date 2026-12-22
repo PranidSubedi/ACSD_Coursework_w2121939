@@ -309,27 +309,78 @@ import type { Genre } from "../types/genres";
 // ];
 
 export async function getAllMovies() {
-    const rawMovies = await fetch("/data/allMovies.json");
-    const movies : Movie[] = await rawMovies.json();
-    await new Promise((resolve) => setTimeout(resolve, 1000)); // Empty promise resolves in one second
-    return sortMovies(movies);
+        const rawMovies = await fetch("/data/allMovies.json");
+        const movies: Movie[] = await rawMovies.json();
+        await new Promise((resolve) => setTimeout(resolve, 1000)); // Empty promise resolves in one second
+        return sortMovies(movies);
 }
 
 export async function searchMovie(searchedElement: string) {
-    const rawMovies = await fetch("/data/allMovies.json");
-    const movies : Movie[] = await rawMovies.json();
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    const alteredMovies = movies.map((movie) => {
-        movie.title = movie.title.toLowerCase().trim();
-        return movie;
-    });
-    return sortMovies(alteredMovies.filter((movie) => (movie.title.includes(searchedElement.toLowerCase()))));
+        const movies: Movie[] = readFullMovies("AllMovies");
+        const alteredMovies = movies.map((movie: Movie) => {
+                movie.title = movie.title.toLowerCase().trim();
+                return movie;
+        });
+        return sortMovies(alteredMovies.filter((movie: Movie) => (movie.title.includes(searchedElement.toLowerCase()))));
 }
 
-export function sortMovies (moviesToBeSorted : Movie[]){
-    return moviesToBeSorted.toSorted((a,b) => (a.title.localeCompare(b.title)))
+export function sortMovies(moviesToBeSorted: Movie[]) {
+        return moviesToBeSorted.toSorted((a, b) => (a.title.localeCompare(b.title)))
 }
 
-export function filterByGenre ( listOfMovies: Movie[] ,genre : Genre ) {
-    return listOfMovies.filter ((movie) => (movie.genre.includes(genre)));
-} 
+export function filterByGenre(listOfMovies: Movie[], genre: Genre) {
+        return listOfMovies.filter((movie) => (movie.genre.includes(genre)));
+}
+
+export function readFullMovies(key: string) {
+
+        try {
+                const item = window.localStorage.getItem(key);
+                return item ? JSON.parse(item) : [];
+        }
+        catch (error) {
+                console.log(error);
+                return [];
+        }
+
+}
+
+export async function writeFullMovieList(key: string, updatedMovieList: Movie[] | undefined) {
+        try {
+                const data = JSON.stringify(updatedMovieList);
+                window.localStorage.setItem(key, data)
+        } catch (error) {
+                console.log(error);
+        }
+}
+
+export async function addToMovieList(movie: Movie) {
+        try {
+                const allMovies = readFullMovies("AllMovies");
+
+                const nextId = allMovies.length > 0
+                        ? Math.max(...(allMovies.map((movie: Movie) => movie.id))) + 1
+                        : 1;//Spreading out the list of ids for max.
+                const newMovie = { ...movie, "id": nextId };
+                const updatedMovies = [...allMovies, newMovie];
+                await writeFullMovieList("AllMovies", updatedMovies);
+                return;
+
+        }
+        catch (error) {
+                console.log(error);
+        }
+}
+
+export async function deleteFromMovieList(movieToRemove: Movie) {
+        const allMovies = readFullMovies("AllMovies");
+        if (allMovies) {
+                const updatedMovies = allMovies.filter((movie: Movie) =>
+                (!(
+                        (movie.id) === (movieToRemove.id)
+                ))
+                ); //made a list nnot including that value. filter only makes the list of those whose id doesn't match
+                await writeFullMovieList("AllMovies", updatedMovies);
+        }
+}
+
