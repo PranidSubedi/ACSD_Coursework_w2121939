@@ -8,6 +8,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Admin from "./pages/Admin";
 import AddMovie from "./pages/AddMovie";
 import DeleteMovie from "./pages/DeleteMovie";
+import "./App.css";
 
 
 export default function App () {
@@ -49,7 +50,7 @@ export default function App () {
                         ],
             errorElement : <h1>Error Occured!</h1>,
             }]);
-    return <>
+    return <div className="app">
     <RouterProvider router = {router}/>
-    </>;
+    </div>;
 }

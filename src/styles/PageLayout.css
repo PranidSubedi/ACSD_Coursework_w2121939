@@ -1,0 +1,31 @@
+.app {
+    height: 99vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    border: 0;
+
+}
+
+.pageLayout {
+    height : 80vh;
+    width : 85vw;
+    background-color: cadetblue;
+
+    display: grid;
+    grid-template-columns: 10% 90%;
+    grid-template-rows: 100%;
+    
+    overflow: scroll;
+    scrollbar-width: none;
+}
+
+.pageLayoutNavbar {
+    grid-column: 1;
+    position: fixed;
+}
+
+.pageLayoutOutlet {
+    grid-column: 2;
+}

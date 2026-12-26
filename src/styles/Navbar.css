@@ -1,6 +1,13 @@
-
-.userName {
-    display: inline;
-    position: absolute;
-    right: 250px;
+.navbar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap : 8em;
 }
+
+nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
